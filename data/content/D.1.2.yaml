@@ -1617,7 +1617,7 @@ boss:
         - text: Strict 2PL 允许 `T1` 写完 `A` 的下一微秒立刻提前释放 `X(A)` 再去读 `B`
           why: 提前松开排他写锁不仅打破“收缩后不再拿新锁”的两阶段原则，更会当场放出这条成环错调度。
         - text: 只要两笔事务访问的对象集合有交集，Strict 2PL 都会在启动前把整张表直接加排他锁强制串行
-          why: Strict 2PL 靠持有排他锁至提交，天然就能彻底堵死非冲突可串行化交错调度
+          why: Strict 2PL 在读写具体数据对象时才加锁，不会在一开始就把整张表锁死；只有并发操作抢同一把冲突锁时才会等待或死锁
       explain: 先靠优先图判环辨是非，再用 Strict 2PL 死守写锁至提交（或 MVCC/OCC）保执行隔离。
     - id: boss-isolation-mvcc-latch
       type: match
