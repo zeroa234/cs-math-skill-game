@@ -939,7 +939,7 @@ lessons:
           answer: 400
           unit: MS/s
           hint: 屏幕上的时间窗口有多长？
-          explain: 窗口 $10 \times 500\ \mu\text{s} = 5\text{ ms}$，采样率 $2 \times 10^6/5 \times 10^{-3} = 4 \times 10^8 = 400\text{ MS/s}$。
+          explain: 窗口 $10 \times 500\ \mu\text{s} = 5\text{ ms}$，采样率 $2 \times 10^6/(5 \times 10^{-3}) = 4 \times 10^8 = 400\text{ MS/s}$。
       - card:
           title: 实时采样和等效时间采样
           body: |

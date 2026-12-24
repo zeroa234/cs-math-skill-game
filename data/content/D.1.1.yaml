@@ -3,7 +3,7 @@ version: 2
 authors: [main-agent]
 brief:
   why: |
-    用 Python 字典和列表存几百条选课记录还算勉强能跑，但一旦同时有几位同学选修多门课、修改课程学分或者需要按条件关联统计平均成绩，把全部数据混在一张表格或文本文件里就会立刻遇到重复冗余、改一处漏一处以及误删连带丢失的灾难。本包只需 Python 基础（P.1.1），带你从实体-联系建模出发，掌握关系模型与关系代数运算、域/实体/参照完整性约束、SQL 建表查询与三值 NULL 逻辑，直到用函数依赖和 BCNF/3NF 规范化亲手消除数据冗余与异常。
+    用 Python 字典和列表存几百条选课记录还算勉强能跑，但一旦同时有几位同学选修多门课、修改课程学分或者需要按条件关联统计平均成绩，把全部数据混在一张表格或文本文件里就会立刻遇到重复冗余、改一处漏一处以及误删连带丢失的灾难。本包只需 Python 基础，带你从实体-联系建模出发，掌握关系模型与关系代数运算、域/实体/参照完整性约束、SQL 建表查询与三值 NULL 逻辑，直到用函数依赖和 BCNF/3NF 规范化亲手消除数据冗余与异常。
   outcomes:
     - 画出规范的实体-联系模型（实体、属性、基数与可选/强制参与约束），并按主键与外键规则无歧义映射成关系表
     - 用关系代数核心算子（选择 σ、投影 π、连接 ⋈ 与并/差/交集合运算）精确表达查询，区分集合与多集差异
@@ -1302,13 +1302,13 @@ boss:
       type: choice
       prompt: 将学生选课（一名学生可选多门课、一门课也可被多名学生选，且记录成绩 `grade`）的 ER 模型规范映射成关系表时，最标准且能支撑选课不重、允许新生暂不选课的骨架方案是什么？
       options:
-        - text: "`Student(sid PK, name, major)`、`Course(cid PK, title, credits)`、`Enroll(sid FK, cid FK, grade)` 且以 `(sid, cid)` 为复合主键（Student/Course 为可选 0..N 参与，Enroll 为强制 1..1 参照）"
+        - text: "拆为 `Student`、`Course` 与关联表 `Enroll(sid FK, cid FK, grade)`，以 `(sid, cid)` 作复合主键"
           correct: true
-        - text: 把每名学生选的所有课名用逗号拼在一个格子里写进 `Student` 表
+        - text: 在 `Student` 表加一列 `courses` 逗号拼接课程号，并在 `Course` 表反向存一份选课名单
           why: 多值逗号字符串违背 1NF 原子性，且使外键约束与汇总分析全部失效
-        - text: 把 `sid` 单独设为 `Enroll` 的单列主键而不包含 `cid`
+        - text: 把 `Enroll` 的主键设为单列 `sid`，再把 `cid` 设为普通非空列，方便按学号快速查找记录
           why: 只用 `sid` 当主键会锁死每个学生整辈子最多只能选修 1 门课
-        - text: 在 `Enroll` 里不设任何外键也不标复合主键，全靠手工表格核对
+        - text: 直接把 `Course` 全部属性并入 `Student` 表并建复合索引，省去多表连接与外键维护开销
           why: 缺外键放进假学号假课号，缺复合主键允许同一名同学在同一门课重复插两条自相矛盾的成绩
       explain: 多对多联系必建独立中间关联表，用两端外键组合做复合主键（同时用外键锁死参照完整性）。
     - id: boss-ra-databases
@@ -1337,7 +1337,7 @@ boss:
       type: choice
       prompt: 验证库 `Enroll` 表中共有 `5` 条选课行，其中有 `3` 行带具体分数（`96, 84, 80`）和 `2` 行 `grade` 为 `NULL`（未出分）。关于 `NULL` 参与的查询，哪一组结论**完全正确**？
       options:
-        - text: "`WHERE grade IS NULL` 返回 `2` 行、`WHERE grade = NULL` 返回 `0` 行、`AVG(grade)` 会忽略空行（`S1` 得 `90.0`），且因为结果含 `NULL` 所以 `70 NOT IN (SELECT grade FROM Enroll)` 不返回真。"
+        - text: "`IS NULL` 得 2 行、`= NULL` 得 0 行、`AVG` 忽略空值（`S1` 得 90.0），`70 NOT IN` 不返回真"
           correct: true
         - text: "`WHERE grade = NULL` 返回 `2` 行，且 `AVG(grade)` 把那两行 `NULL` 当作 `0` 分拉低 `S1` 成 `60.0`"
           why: "`= NULL` 永远得 `UNKNOWN` 返回 `0` 行；而标准 `AVG` 自动忽略 `NULL` 只除有成绩的两门得 `90.0`"
@@ -1350,7 +1350,7 @@ boss:
       type: choice
       prompt: 写一条 SQL 查出“平均成绩严格大于 `85` 分的学生学号及平均分”（要求忽略尚未出分的 `NULL` 科目），以下哪句书写符合 SQL 执行管线规则且结果精确？
       options:
-        - text: "`SELECT sid, AVG(grade) AS avg_g FROM Enroll GROUP BY sid HAVING AVG(grade) > 85;`（在验证样本里准确算出 `[('S1', 90.0)]`）"
+        - text: "`SELECT sid, AVG(grade) AS avg_g FROM Enroll GROUP BY sid HAVING AVG(grade) > 85;`"
           correct: true
         - text: "`SELECT sid, AVG(grade) FROM Enroll WHERE AVG(grade) > 85 GROUP BY sid;`"
           why: "`WHERE` 发生在分组之前，禁止在 `WHERE` 里直接写 `AVG` 这类聚合条件，分组整组过滤必须放进 `HAVING`"
@@ -1363,13 +1363,13 @@ boss:
       type: choice
       prompt: 需要稳妥查出“完全一门课也没选修过的学生”（验证库中的 `S3 Jia`），同时统计“全校每名学生各自选了几门课（要求 `S3` 显示 `0` 门）”。以下两条写法组合哪个靠谱？
       options:
-        - text: "用 `WHERE NOT EXISTS (SELECT 1 FROM Enroll e WHERE e.sid = s.sid)` 找 `S3`；并用 `Student s LEFT JOIN Enroll e ON s.sid = e.sid GROUP BY s.sid` 配合 `COUNT(e.cid)` 统计每人选课门数"
+        - text: "用 `NOT EXISTS` 找 `S3`；用 `LEFT JOIN` 分组后以 `COUNT(e.cid)` 统计每人选课门数"
           correct: true
         - text: "全用内连接 `JOIN` 然后在 `SELECT` 里数 `COUNT(*)`"
           why: 内连接直接把没有任何选课行配对的 `S3` 剔除掉了，连名字都不会出现在输出里
         - text: "在 `LEFT JOIN` 后面加上 `COUNT(*)` 数人数，期待没选课的 `S3` 自动显成 `0`"
           why: "`LEFT JOIN` 会为 `S3` 保留 1 条带 `NULL` 的左连结果行，`COUNT(*)` 会把这个行也当成 1 行数出假数字 `1`，必须数非空的 `COUNT(e.cid)`。"
-        - text: "随便把 `WHERE` 放在 `LEFT JOIN` 上过滤 `e.cid = 'C1'` 来顺便找 `S3`"
+        - text: "在 `LEFT JOIN` 后加 `WHERE e.cid = 'C1'` 过滤课程，同时把没选课的 `S3` 保留在结果里"
           why: 对右表列强加 `WHERE e.cid = 'C1'` 会直接把补着 `NULL` 的 `S3` 整行抹掉
       explain: "`NOT EXISTS` 稳查零关联实体；`LEFT JOIN + COUNT(子表非空列)` 稳算包含零件数在内的全员报表。"
     - id: boss-candidate-key-count

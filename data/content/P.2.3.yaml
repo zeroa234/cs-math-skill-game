@@ -6104,7 +6104,7 @@ lessons:
             DEBUG=1 python run.py   # 只对这一次运行有效
             ```
 
-            shell 的变量都是字符串。export 把它变成环境变量，传给之后启动的每个程序；写在命令前面的 `名字=值` 只给这一条命令。Python 里用 os.environ 读，前面讲过。环境变量习惯用全大写，这只是约定。
+            shell 的变量都是字符串。export 把它变成环境变量，传给之后启动的每个程序；写在命令前面的 `名字=值` 只给这一条命令。Python 里用 os.environ 读取它们。环境变量习惯用全大写，这只是约定。
       - item:
           id: single-quote
           type: choice

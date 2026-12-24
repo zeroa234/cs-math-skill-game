@@ -866,7 +866,7 @@ boss:
       type: choice
       prompt: 早年纯软件虚拟化在老式 x86 CPU 上如果直接套用“陷入并模拟（Trap-and-Emulate）”会失效，于是软件工程师曾不得不改用“动态二进制翻译”，而后来硬件厂商推出了 Intel VT-x/AMD-V 与 EPT/NPT。下面哪句概括最精准？
       options:
-        - text: 老 x86 有敏感但非特权的指令在降级用户态不触发陷入；VT-x 增加了硬件根/非根模式消除该漏洞，EPT 用硬件二级页表取代了昂贵的软件影子页表
+        - text: 老 x86 存在敏感非特权指令；VT-x 引入硬件根/非根模式，EPT 用硬件二级页表替代软件影子页表
           correct: true
         - text: 老 x86 的所有敏感指令在 Ring 3 都会正常触发陷入，只是陷入速度稍慢，动态二进制翻译纯粹是为了给普通算术指令提速
           why: 老 x86 存在 17 条敏感但非特权的指令，在 Ring 3 执行时根本不触发陷入而是静默失败或返回错误状态，迫使早期监控程序用动态二进制翻译重写这些指令
@@ -879,7 +879,7 @@ boss:
       type: choice
       prompt: 在一台跑着多种业务容器的 Linux 宿主机上，若某个只启用了全部六大命名空间、却忘记配置任何 cgroup 上限的测试容器突然运行了一个恶意程序：一边不断 `malloc` 占满全机内存，一边无限 `fork` 子进程。这会暴露出哪项机制边界？
       options:
-        - text: 命名空间只负责隔离进程能“看见”的视图（如 PID 编号、目录和网卡），管不住容器到底能消耗多少真实物理资源；必须靠 cgroups（`memory.max` 与 `pids.max`）限制资源与防 fork 炸弹
+        - text: 命名空间只隔离进程视图，不限制物理消耗；必须靠 cgroups（`memory.max`、`pids.max`）控资源
           correct: true
         - text: 只要开启了 USER 命名空间，任何容器里的代码就绝对申请不到超过 1 MB 物理内存
           why: USER 命名空间只做 UID/GID 权限映射，不会自动限制物理内存与进程总数
@@ -892,7 +892,7 @@ boss:
       type: choice
       prompt: 一台 8 核 32 GB 物理主机上，某个容器配置了 cgroup v2 `cpu.max = "250000 100000"` 和 `memory.max = 4G`。当这个容器内的业务同时开 8 个线程狂算并持续往列表里追加巨量数据时，会发生什么？
       options:
-        - text: CPU 算力平均被压在 2.5 核且每个周期耗尽配额后会被节流等待（不杀进程）；内存突破 4 GiB 且页缓存回收无果后会触发 OOM 杀手直接强杀超额进程
+        - text: CPU 被限制在 2.5 核并周期节流（不杀进程），内存破 4 GiB 回收无果后触发 OOM 强杀
           correct: true
         - text: CPU 算力平均最多 25 核，一旦超了就会触发 OOM 杀手直接重启宿主机
           why: 250000 / 100000 = 2.5 核（不是 25 核），且 CPU 超额只会节流，不会触发 OOM 杀手或重启宿主机
@@ -910,14 +910,14 @@ boss:
       type: choice
       prompt: 你需要为团队写一个打包 Flask Web 应用（含 `requirements.txt` 依赖清单）的 `Dockerfile`，既要日常改代码重建极快命中层缓存，又要满足安全最小权限原则。哪份写法最合标准？
       options:
-        - text: 先 `FROM python:3.12-slim` 与 `WORKDIR /app`，接着 `COPY requirements.txt .` + `RUN pip install --no-cache-dir -r requirements.txt`，之后再 `COPY . .`，最后用 `USER 1000:1000` 切非 root 并启动
+        - text: 先装 `requirements.txt` 依赖再拷源码，最后切非 root 用户 `USER 1000:1000` 启动
           correct: true
-        - text: 一上来先 `COPY . .` 把所有代码考进去，再 `pip install -r requirements.txt`，最后在命令里写死 `ENV DB_PASS=123456` 并用 root 启动
+        - text: 一上来先 `COPY . .` 把所有代码拷进去，再 `pip install -r requirements.txt`，最后在命令里写死 `ENV DB_PASS=123456` 并用 root 启动
           why: 先 `COPY . .` 会让每次改业务代码都使依赖安装缓存失效，把密码写进 `ENV` 会永久留在镜像层历史里，默认 root 运行违背最小权限
         - text: 在最后加一句 `RUN rm -rf /tmp/*` 就能彻底擦除前面镜像层里写过的私钥文件
           why: 只读分层文件系统里，后面的删除只会在顶层打一个“白出遮盖标记”，前面旧层依然完整保存在仓库和镜像文件里
-        - text: 去掉 `FROM` 行，直接从空目录靠 `CMD` 启动 Python
-          why: 没有基础镜像层提供 Python 运行时和底层系统库，命令根本跑不起来
+        - text: 把依赖安装和业务源码拷贝合并进同一个 `RUN` 层，并保持默认 root 启动以减少权限报错
+          why: 合并在同一层会让每次改源码都重装全部依赖，且以 root 运行违背容器最小权限原则
       explain: 高频变动的源码放最晚层拷入；秘钥不进任何镜像层；切非 root 用户启动，这是一份合格生产 Dockerfile 的基本面。
     - id: boss-registry-security
       type: match
@@ -950,7 +950,7 @@ boss:
       type: choice
       prompt: 下面关于 `kube-scheduler` 处理一个刚创建的 Pod 流程（包括污点、拓扑分布与抢占）的描述，哪一项是正确的？
       options:
-        - text: 调度器先在过滤阶段剔除资源不足、不满足亲和/拓扑要求或带有未容忍污点的节点，再在打分阶段从合格节点选最优者；若全集群均不满足，高优先级 Pod 可触发抢占驱逐部分低优先级 Pod 腾位
+        - text: 先过滤资源、亲和与污点，再打分选址；均不满足时高优先级 Pod 可抢占低优先级 Pod
           correct: true
         - text: 只要节点有 `NoSchedule` 污点，任何高优先级 Pod 不用写容忍也能无视规则强行放进去
           why: 优先级抢占不能跳过未容忍的 `NoSchedule` 硬污点过滤规则，没有 Toleration 依然过不了过滤阶段

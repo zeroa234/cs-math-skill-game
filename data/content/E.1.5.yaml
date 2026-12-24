@@ -139,7 +139,7 @@ lessons:
               why: 前级增益影响的是后级噪声折算到输入端的权重，并不自动削减后级直流功耗。
             - text: 弗里斯公式只包含第一级的噪声系数，后面各级不会对总噪声产生任何贡献
               why: 后面各级的噪声项 $(F_i - 1)/(G_1\cdots G_{i-1})$ 依然存在，只是被前级总增益压低。
-          hint: 观察公式中第二级项 $(F_2 - 1)/G_1$，哪两个指标直接决定了它对总噪声的贡献？
+          hint: 在级联噪声预算里，前级的哪两个指标直接压低了后级折算到输入端的噪声？
           explain: $F_1$ 不受任何衰减直接进入 $F_{\text{tot}}$，而第二级及之后各级的过剩噪声都要除以 $G_1$，因此第一级必须同时做到低噪声和高增益。
       - card:
           title: 例题：级联噪声系数与接收机灵敏度
@@ -162,7 +162,7 @@ lessons:
           answer: 3.67
           tolerance: 0.05
           unit: dB
-          hint: 先把 2 dB、13 dB、12 dB 各自转成线性倍数 $10^{x/10}$，代入 $F_1 + (F_2 - 1)/G_1$ 后再取 $10\lg$。
+          hint: 分贝值能直接相加代入弗里斯公式吗？先把哪几个量换算成线性倍数，算出总噪声因子后再换回分贝？
           explain: $F_1 = 10^{0.2} \approx 1.585$，$G_1 = 10^{1.3} \approx 19.95$，$F_2 = 10^{1.2} \approx 15.85$；$F_{\text{tot}} = 1.585 + 14.85 / 19.95 \approx 2.329$，$\text{NF}_{\text{tot}} = 10\lg(2.329) \approx 3.67\text{ dB}$。
       - item:
           id: q-sens-calc
@@ -244,7 +244,7 @@ lessons:
           answer: 2200
           tolerance: 1
           unit: MHz
-          hint: 先算出低边注入的本振频率 $f_{\text{LO}} = f_{\text{RF}} - f_{\text{IF}}$，再往同方向减去一个 $f_{\text{IF}}$ 是多少？
+          hint: 低边注入时本振比射频低一个中频，那么与射频关于本振对称的镜像频点应该在本振的哪一侧、相距多少？
           explain: 低边注入时 $f_{\text{LO}} = 2400 - 100 = 2300\text{ MHz}$，镜像在 $f_{\text{LO}}$ 另一侧相距 $100\text{ MHz}$ 处，即 $f_{\text{IM}} = 2300 - 100 = 2200\text{ MHz}$。
       - item:
           id: q-lowif-adv
@@ -255,7 +255,7 @@ lessons:
               correct: true
             - text: 全部消除了一切镜像频率问题，但必须使用体积庞大的片外中频滤波晶体
               why: 低中频把镜像移到了相邻信道，恰恰需要严格的片上正交镜像抑制而非片外大滤波器。
-            - text: 不需要任何本地振荡器就能直接把射频变成数字比特，但功耗增加十倍
+            - text: 改用较低中频后可以把射频直接送入高速模数转换器，从而省掉模拟混频级
               why: 低中频依然需要本振和正交混频器下变频到低中频。
             - text: 能同时接收所有频率而不必选台，但只能用于有线电缆传输
               why: 低中频同样通过调谐本振选台，广泛用于蓝牙等无线短距接收机。
@@ -329,7 +329,7 @@ lessons:
           answer: 1.6
           tolerance: 0.05
           unit: GHz
-          hint: 满足 $f_{\text{VCO}} + f_{\text{VCO}}/2 = 2.4\text{ GHz}$ 的 $f_{\text{VCO}}$ 是多少？
+          hint: 把压控振荡器本身频率和二分频后的频率相加，合成的射频频率是振荡器频率的几分之几？
           explain: 由 $\frac{3}{2}f_{\text{VCO}} = 2.4\text{ GHz}$，解得 $f_{\text{VCO}} = 1.6\text{ GHz}$（其二分频为 $0.8\text{ GHz}$，和频恰好为 $2.4\text{ GHz}$）。
       - item:
           id: q-carrier-feedthrough
@@ -417,7 +417,7 @@ lessons:
           answer: 80
           tolerance: 1
           unit: nW
-          hint: 匹配时一半电压落在负载上，代入 $P_{\text{av}} = v_{s,\text{rms}}^2 / (4R_s)$ 算出的结果是多少纳瓦？
+          hint: 共轭匹配时源电压在源内阻和负载间平分，落在负载上的电压与源电压是什么比例？由此能推算负载功率吗？
           explain: $P_{\text{av}} = (4.0\times 10^{-3})^2 / (4 \times 50) = 1.6\times 10^{-5} / 200 = 8.0\times 10^{-8}\text{ W} = 80\text{ nW}$。
       - item:
           id: q-lna-why-match
@@ -509,7 +509,7 @@ lessons:
           answer: 0.20
           tolerance: 0.01
           unit: nH
-          hint: 从 $\omega_T L_s = 50\ \Omega$ 反解 $L_s$，注意换算成纳亨（$10^{-9}\text{ H}$）。
+          hint: 源极退化电感在输入端等效出的实部电阻由特征角频率和电感共同决定，令它等于目标端口阻抗，电感该取多大？
           explain: $L_s = 50 / (2\pi \times 40\times 10^9) \approx 0.1989\text{ nH} \approx 0.20\text{ nH}$。
       - item:
           id: q-lna-lg
@@ -527,7 +527,7 @@ lessons:
           answer: 20
           tolerance: 0.5
           unit: mS
-          hint: 由 $1/g_m = 50\ \Omega$ 求出的 $g_m$ 换算成毫西门子（mS）是多少？
+          hint: 忽略沟道长度调制时，共栅级输入电阻与晶体管跨导互为倒数，目标输入电阻对应的跨导是多少？
           explain: $g_m = 1 / 50\ \Omega = 0.02\text{ S} = 20\text{ mS}$。
 
   - id: lna-switching-ip2
@@ -680,7 +680,7 @@ lessons:
           answer: -3.92
           tolerance: 0.05
           unit: dB
-          hint: 先算 $2/\pi \approx 0.6366$，再算 $20\lg(0.6366)$ 得到的负分贝数是多少？
+          hint: 理想方波开关的基波幅值比直接相乘多了哪个常数系数？把它换算成电压分贝后是正还是负？
           explain: $2/\pi \approx 0.6366$，$20\lg(0.6366) \approx -3.92\text{ dB}$，即理想无源混频器存在约 3.92 dB 的固有电压变频损耗。
       - item:
           id: q-passive-adv
@@ -691,8 +691,8 @@ lessons:
               why: 无源混频器只有变频损耗而没有增益，反而更依赖前级 LNA 的低噪声放大。
             - text: 无静态直流电流，几乎无 1/f 闪烁噪声且线性度高
               correct: true
-            - text: 不需要任何本振驱动信号就能自行完成下变频
-              why: 无源混频器必须由足够大幅度的本振方波驱动 MOS 开关通断。
+            - text: 无需直流偏置电流就能提供高功率增益，从而省掉后面的中频放大器
+              why: 无源开关混频器确实不消耗直流偏置电流，但它没有功率增益，反而存在至少约 3.92 dB 的变频损耗。
             - text: 能够直接把交流射频功率放大到瓦级去驱动发射天线
               why: 无源混频器无法提供功率放大，瓦级发射靠功率放大器完成。
           hint: 闪烁噪声需要器件里流过什么才会产生？低压工艺下无直流堆叠又有什么好处？
@@ -743,7 +743,7 @@ lessons:
           options:
             - text: 同时消除了本振（LO）和射频（RF）向中频输出端的直接馈通
               correct: true
-            - text: 不需要任何电源电压裕度，可在 0.1 V 下满幅工作
+            - text: 差分对称结构减少了堆叠的晶体管层数，显著放宽了对电源电压裕度的要求
               why: 双平衡吉尔伯特单元仍有多层晶体管与负载堆叠，电源裕度同样紧张。
             - text: 电压变频增益比同等 $g_m$ 和 $R_D$ 的单平衡混频器凭空高出 20 dB
               why: 同等单管跨导 $g_m$ 与负载 $R_D$ 下，双平衡混频器的差分电压变频增益公式同为 $\frac{2}{\pi}g_m R_D$。
@@ -768,7 +768,7 @@ lessons:
           prompt: 某理想双平衡吉尔伯特混频器的跨导对单管跨导 $g_m = 15\text{ mS}$，负载电阻 $R_D = 400\ \Omega$，由理想方波本振驱动。求其线性电压变频增益倍数（保留两位小数）。
           answer: 3.82
           tolerance: 0.05
-          hint: 代入 $G_v = \frac{2}{\pi} g_m R_D$，注意 $15\text{ mS} = 0.015\text{ S}$。
+          hint: 有源混频器把普通共源放大增益乘上了方波开关的基波换算系数，先算放大级直流增益再乘这个系数会是多少？
           explain: $G_v = (2/\pi) \times 0.015 \times 400 = 12/\pi \approx 3.82$（约 $11.6\text{ dB}$）。
       - item:
           id: q-gilbert-switch-speed
@@ -890,7 +890,7 @@ lessons:
               why: 单路实混频器也能搬移到 GHz，只是会同时产生对称的上下两个边带，浪费频谱或难以滤除。
             - text: 正交上变频器只需要一个直流恒压源，不再需要高频本振
               why: 正交上变频需要相差 $90^\circ$ 的两路高频正交本振信号。
-          hint: 回想 $\cos A\cos B - \sin A\sin B = \cos(A+B)$，两路混频输出相加时哪一个边带被消掉了？
+          hint: 正交两路各自产生和频与差频分量，相减叠加时哪一个频率分量符号相反恰好抵消？
           explain: 正交混频利用三角恒等式使镜像边带反相相消、目标边带同相叠加，同时还能独立承载 I 路与 Q 路两维调制信息（如 QAM/OFDM）。
 
   - id: oscillator-lc-topologies
@@ -958,7 +958,7 @@ lessons:
           answer: 5.03
           tolerance: 0.05
           unit: GHz
-          hint: 把 $L = 10^{-9}\text{ H}$、$C = 10^{-12}\text{ F}$ 代入 $f_0 = 1/(2\pi\sqrt{LC})$ 算出的是多少吉赫？
+          hint: LC 谐振频率由电感和电容乘积的平方根决定，把纳亨和皮法统一换算成国际单位后再算会落在几吉赫？
           explain: $\sqrt{LC} = \sqrt{10^{-21}} \approx 3.162\times 10^{-11}\text{ s}$，故 $f_0 = 1 / (2\pi \times 3.162\times 10^{-11}) \approx 5.033\text{ GHz} \approx 5.03\text{ GHz}$。
       - item:
           id: q-lc-gm-min
@@ -967,7 +967,7 @@ lessons:
           answer: 8
           tolerance: 0.2
           unit: mS
-          hint: 由 $g_m \times 250\ \Omega = 2$ 反解出的跨导是多少毫西门子？
+          hint: 交叉耦合对提供的负导要至少抵消谐振腔的并联电导，留出 2 倍裕度时跨导需要多大？
           explain: $g_m = 2 / 250\ \Omega = 0.008\text{ S} = 8.0\text{ mS}$。
       - item:
           id: q-osc-topo-match
@@ -1110,7 +1110,7 @@ lessons:
               why: 更高 $Q$ 值意味着谐振腔选频越尖锐、对噪声滤波越强，相位噪声会显著降低。
             - text: 基本保持不变，因为 $Q$ 值只影响远端白噪声基底
               why: $Q$ 值恰恰主要作用于 $1/f^2$ 与 $1/f^3$ 滚降区，远端白噪声基底才与 $Q$ 无关。
-          hint: 看利森公式里 $(\omega_0 / 2Q\Delta\omega)^2$ 这一项，$Q$ 变成 $2Q$ 后括号平方项变成原来的几分之一？
+          hint: 利森公式里相位噪声对谐振腔品质因数成平方反比，品质因数翻倍后噪声功率比缩小了几倍、对应多少分贝？
           explain: 在 $1/f^2$ 区 $\mathcal{L}(\Delta\omega) \propto 1/Q^2$，$Q$ 提高 2 倍使噪声功率变为原来的 $1/4$，$10\lg(1/4) \approx -6.02\text{ dB}$。
       - card:
           title: 例题：相位噪声频偏换算与倒易混频计算
@@ -1214,7 +1214,7 @@ lessons:
           answer: 6.0
           tolerance: 0.1
           unit: Mrad/s
-          hint: 代入 $\omega_n = \sqrt{I_{\text{CP}} K_{\text{VCO}} / C_1}$（$K_{\text{VCO}}$ 用 Hz/V），开根号后换算成 Mrad/s。
+          hint: II 型电荷泵环路的自然角频率由电荷泵电流、压控增益和主电容决定，注意先把单位统一成安培、法拉与赫兹每伏。
           explain: $I_{\text{CP}} K_{\text{VCO}} / C_1 = (10^{-4} \times 9\times 10^7) / (2.5\times 10^{-10}) = 3.6\times 10^{13}$，开平方得 $\omega_n = 6.0\times 10^6\text{ rad/s} = 6.0\text{ Mrad/s}$。
       - item:
           id: q-pll-zeta
@@ -1222,7 +1222,7 @@ lessons:
           prompt: 某 II 型电荷泵锁相环自然角频率 $\omega_n = 6.0\text{ Mrad/s}$，主积分电容 $C_1 = 250\text{ pF}$，串联稳定电阻 $R_1 = 1.0\text{ k}\Omega$。求该环路的阻尼比 $\zeta$（保留两位小数）。
           answer: 0.75
           tolerance: 0.02
-          hint: 把 $\omega_n$、$R_1$、$C_1$ 代入 $\zeta = \frac{1}{2}\omega_n R_1 C_1$ 算出的无量纲数是多少？
+          hint: 阻尼比把零点时间常数和环路自然角频率联系起来，串联电阻越大阻尼是变强还是变弱？
           explain: $\zeta = 0.5 \times 6.0\times 10^6 \times 1000 \times 250\times 10^{-12} = 0.75$，刚好接近经典最佳阻尼 $0.707$。
       - item:
           id: q-type1-vs-type2
@@ -1301,7 +1301,7 @@ lessons:
           answer: 34.0
           tolerance: 0.2
           unit: dB
-          hint: 先算分频比 $N = f_{\text{out}} / f_{\text{ref}}$，再算 $20\lg N$ 是多少分贝？
+          hint: 参考源的相位抖动经过锁相环倍频后会按分频比放大，换成相位噪声功率分贝时要乘以几倍的对数？
           explain: $N = 2500 / 50 = 50$，相位噪声放大倍数按 $N^2$ 计算，即 $20\lg(50) \approx 33.98 \approx 34.0\text{ dB}$。
       - item:
           id: q-ref-spur-cause
@@ -1463,7 +1463,7 @@ lessons:
               why: 恰好相反，阻抗变换比越大、电阻越小，电流越大且匹配网络损耗反而更难控制。
             - text: 把 50 Ω 降阻成 8 Ω 可以让甲类功放的最大理论效率突破 90%
               why: 负载阻值改变的是输出功率尺度，甲类功放的 50% 理论效率上限由 $360^\circ$ 导通角决定。
-          hint: 观察 $P_{\max} = V_{DD}^2/(2R_L)$，当 $V_{DD}$ 被工艺电压锁死，想把 $P_{\max}$ 提高数倍，分母上的 $R_L$ 必须怎么变？
+          hint: 当供电电压摆幅已经被工艺耐压限制住，要让负载拿到更大功率，管子看到的等效负载电阻应该变大还是变小？
           explain: $P_{\max} = V_{DD}^2/(2R_L)$ 表明，在电源电压固定的前提下，唯有把负载向下变换成更小的 $R_{\text{opt}}$ 并增大电流摆幅，才能送出几百毫瓦以上射频功率。
       - card:
           title: 例题：算 3.3 V 功放直驱最大功率与 27 dBm 最佳负载电阻
@@ -1484,7 +1484,7 @@ lessons:
           answer: 16.0
           tolerance: 0.2
           unit: dBm
-          hint: 先用 $P_{\max} = V_{DD}^2/(2R_L)$ 算出毫瓦数，再取 $10\lg(P/\text{mW})$ 是多少 dBm？
+          hint: 摆幅受供电电压限制时，先估算送到匹配电阻上的最大平均功率是多少毫瓦，再换算成以 1 mW 为基准的分贝值。
           explain: $P_{\max} = 2.0^2 / (2 \times 50) = 0.040\text{ W} = 40\text{ mW}$，故 $10\lg(40) \approx 16.02 \approx 16.0\text{ dBm}$。
       - item:
           id: q-pa-ropt-2v
@@ -1493,7 +1493,7 @@ lessons:
           answer: 20
           tolerance: 0.5
           unit: Ω
-          hint: 代入 $R_{\text{opt}} = V_{DD}^2/(2P_{\text{out}})$，注意 $100\text{ mW} = 0.1\text{ W}$。
+          hint: 已知供电电压和目标输出功率，反推功放漏极需要看到的最佳负载电阻，先把毫瓦换算成瓦再算。
           explain: $R_{\text{opt}} = 2.0^2 / (2 \times 0.1) = 4.0 / 0.2 = 20\ \Omega$。
       - item:
           id: q-pa-class-match
@@ -1733,7 +1733,7 @@ lessons:
               why: 两颗纯串联元件无法改变实部电阻，也不能抵消彼此同号感抗。
             - text: 两颗电容都并联到地，不加任何串联支路
               why: 纯并联元件只能把大电阻往下压虚部，无法在两实阻之间实现虚部抵消与实部变换。
-          hint: 记住 $R_p = R_s(1 + Q^2)$ 永远大于 $R_s$，那么大电阻和小电阻分别对应并联侧还是串联侧？
+          hint: 串并联等效变换里，哪一侧的等效电阻总是更高？把较大和较小的端口电阻分别对号入座就能定出拓扑。
           explain: $R_p > R_s$ 决定并联电抗放在大电阻（50 Ω）一侧，串联电抗放在小电阻（8 Ω）一侧，且一感一容互相抵消虚部。
       - card:
           title: 例题：设计 2.0 GHz 下 50 Ω 到 10 Ω 的 L 形匹配网络
@@ -1755,7 +1755,7 @@ lessons:
           prompt: 用二元件 L 形匹配网络将 $50\ \Omega$ 负载无损变换到 $5\ \Omega$，该网络所需的品质因数 $Q$ 是多少（保留一位小数）？
           answer: 3.0
           tolerance: 0.1
-          hint: 代入 $Q = \sqrt{R_p/R_s - 1}$，算出根号里面的整数再开平方。
+          hint: L 形匹配网络的变换品质因数只取决于两个电阻的比值，先把较大电阻除以较小电阻再看离 1 差多少。
           explain: $Q = \sqrt{50 / 5 - 1} = \sqrt{9} = 3.0$。
       - item:
           id: q-lmatch-rp
@@ -1764,7 +1764,7 @@ lessons:
           answer: 40
           tolerance: 0.5
           unit: Ω
-          hint: 代入串并联等效公式 $R_p = R_s(1 + Q^2)$ 算出的阻值是多少？
+          hint: 从串联支路换算到并联支路时，等效并联电阻会被品质因数的平方项放大多少倍？
           explain: $Q = 12 / 4 = 3$，故 $R_p = 4 \times (1 + 3^2) = 4 \times 10 = 40\ \Omega$。
       - item:
           id: q-pi-t-why
@@ -1841,7 +1841,7 @@ lessons:
           answer: 14.0
           tolerance: 0.2
           unit: dB
-          hint: 先算 $\Gamma = (75 - 50)/(75 + 50)$ 是多少，再取 $-20\lg|\Gamma|$。
+          hint: 先由负载阻抗和参考阻抗的差与和之比求出反射系数幅值，再把它换算成回波损耗分贝。
           explain: $\Gamma = 25 / 125 = 0.20$，回波损耗 $\text{RL} = -20\lg(0.20) \approx 13.98 \approx 14.0\text{ dB}$（仅 4% 功率反射）。
       - item:
           id: q-qwave-z0
@@ -1927,7 +1927,7 @@ lessons:
           prompt: 某片上螺旋电感 $L = 5.0\text{ nH}$，工作在 $f = 1.0\text{ GHz}$ 处等效串联损耗电阻 $R_s = 2.5\ \Omega$。求该频点处电感的品质因数 $Q$（保留一位小数）。
           answer: 12.6
           tolerance: 0.2
-          hint: 先算感抗 $\omega L = 2\pi f L$ 是多少欧姆，再除以 $R_s$。
+          hint: 串联电感的品质因数是该频率下感抗与寄生串联电阻的比值，先把角频率和电感相乘算出感抗。
           explain: $\omega L = 2\pi \times 10^9 \times 5.0\times 10^{-9} = 10\pi \approx 31.42\ \Omega$，因此 $Q = 31.42 / 2.5 \approx 12.57 \approx 12.6$。
       - item:
           id: q-ind-srf
@@ -1936,7 +1936,7 @@ lessons:
           answer: 10.1
           tolerance: 0.2
           unit: GHz
-          hint: 代入 $f_{\text{SRF}} = 1/(2\pi\sqrt{L C_p})$，注意 $100\text{ fF} = 10^{-13}\text{ F}$。
+          hint: 自谐振频率就是电感与自身寄生并联电容发生谐振的频率，注意把飞法换算成法拉后再算。
           explain: $\sqrt{L C_p} = \sqrt{2.5\times 10^{-9}\times 10^{-13}} = \sqrt{2.5\times 10^{-22}} \approx 1.581\times 10^{-11}\text{ s}$，故 $f_{\text{SRF}} = 1 / (2\pi \times 1.581\times 10^{-11}) \approx 10.07 \approx 10.1\text{ GHz}$。
       - item:
           id: q-passive-match
@@ -2013,7 +2013,7 @@ lessons:
           answer: 16
           tolerance: 0.2
           unit: dBm
-          hint: 先算基波输出与 IM3 输出之差 $\Delta P$，再代入 $\text{OIP3} = P_{\text{out}} + \Delta P/2$。
+          hint: 双音测试中基波按斜率 1 上升、三阶交调按斜率 3 上升，两者每差 2 dB 距离交点还差多少分贝？
           explain: $\Delta P = -8 - (-56) = 48\text{ dB}$，因此 $\text{OIP3} = -8 + 48/2 = +16\text{ dBm}$。
       - item:
           id: q-ip3-iip3
@@ -2082,7 +2082,7 @@ lessons:
               why: 增大第一级增益会压缩 $(F_2 - 1)/G_1$ 使噪声变好，但加重后级过载使 IIP3 变差。
             - text: 两者都不受第一级增益变化的影响
               why: 弗里斯公式与级联 IIP3 公式中，$G_1$ 分别出现在分母和分子，直接主宰两项整机指标。
-          hint: 分别看 $G_1$ 在弗里斯公式 $(F_2 - 1)/G_1$ 和级联 IIP3 公式 $G_1/\text{IIP3}_2$ 中处于分子还是分母？
+          hint: 提高第一级增益时，后级噪声折算到输入端变小了，但送到后级的干扰信号幅度会怎样影响整机线性度？
           explain: $G_1$ 处在噪声级联公式的分母和线性度级联公式的分子；增益提 6 dB 虽减轻混频器噪声影响，却让混频器折算输入线性度恶化近 6 dB。
       - card:
           title: 例题：计算两级级联 IIP3 与无杂散动态范围（SFDR）
@@ -2111,7 +2111,7 @@ lessons:
           answer: 70
           tolerance: 0.5
           unit: dB
-          hint: 代入 $\text{SFDR} = \frac{2}{3}(\text{IIP3} - P_{\text{noise,in}})$ 算出的分贝值是多少？
+          hint: 三阶交调线斜率是基波的三倍，因此输入截点与噪声基底的功率差中，只有几分之几属于无杂散动态范围？
           explain: $\text{SFDR} = \frac{2}{3}(-5 - (-110)) = \frac{2}{3} \times 105 = 70\text{ dB}$。
       - item:
           id: q-sfdr-improv
@@ -2126,7 +2126,7 @@ lessons:
               why: 系数是 $2/3$ 而不是 $3/2$，不会比噪声底改善幅度更大。
             - text: 减少 2 dB
               why: 降低噪声系数会把噪声底往下压低，动态范围应扩大而非缩小。
-          hint: 看公式 $\text{SFDR} = \frac{2}{3}(\text{IIP3} - P_{\text{noise,in}})$，当 $P_{\text{noise,in}}$ 降低 3 dB，整体差值扩大 3 dB 后乘以 $2/3$ 是多少？
+          hint: 噪声基底每下降 1 dB，交点与噪底的间距扩大 1 dB，经过三阶斜率折算后无杂散动态范围会增加多少？
           explain: 噪声底下降 3 dB 使 $\text{IIP3} - P_{\text{noise,in}}$ 增大 3 dB，乘以 $2/3$ 对应 SFDR 提升 2 dB。
 
 boss:
@@ -2165,7 +2165,7 @@ boss:
       answer: 2.7
       tolerance: 0.1
       unit: dB
-      hint: 先把各级的 dB 值全部转成线性倍数 $10^{x/10}$，代入 $F_1 + (F_2 - 1)/G_1 + (F_3 - 1)/(G_1 G_2)$ 后再取 $10\lg$。
+      hint: 三级级联同样要先将各级噪声系数和增益全换算成线性倍数，分别除以各自前面的累计增益再相加换回分贝。
       explain: $F_1 \approx 1.413$，$G_1 \approx 31.62$，$F_2 = 10$，$G_2 \approx 3.162$，$F_3 \approx 15.85$；$F_{\text{tot}} \approx 1.413 + 9/31.62 + 14.85/100 \approx 1.846$，$\text{NF} = 10\lg(1.846) \approx 2.66 \approx 2.7\text{ dB}$。
     - id: b-lna-first
       type: choice
@@ -2179,7 +2179,7 @@ boss:
           why: 高增益 LNA 放最前面反而会增大后级混频器的线性度压力，前置 LNA 是为了噪声灵敏度而非自动抬高 IIP3。
         - text: 混频器必须接在天线之后才能正常与本振相乘
           why: 混频器放在 LNA 之后照样与本振混频，且噪声贡献被 LNA 增益大幅压低。
-      hint: 在 $F_{\text{tot}} = F_1 + (F_2 - 1)/G_1 + \cdots$ 中，把低噪高增益级放在第一级还是第二级总噪声更小？
+      hint: 如果把高噪声级放前面，后面的增益能压低它的噪声吗？反过来把低噪高增益级放最前面效果如何？
       explain: 第一级的噪声因子无衰减地直接进入总和，而后续所有级的过剩噪声都被第一级功率增益 $G_1$ 除小，因此 LNA 必须居于最前端。
     - id: b-lna-ls
       type: number
@@ -2187,7 +2187,7 @@ boss:
       answer: 0.16
       tolerance: 0.01
       unit: nH
-      hint: 由 $L_s = 50 / \omega_T$ 算出的电感换算成纳亨（$10^{-9}\text{ H}$）是多少？
+      hint: 源极退化等效输入实部电阻等于特征角频率与源极电感之积，令它匹配 50 欧姆时电感约几纳亨？
       explain: $L_s = 50 / (2\pi \times 50\times 10^9) = 1 / (2\pi\times 10^9) \approx 0.159\text{ nH} \approx 0.16\text{ nH}$。
     - id: b-lna-lg
       type: number
@@ -2195,7 +2195,7 @@ boss:
       answer: 43.8
       tolerance: 0.5
       unit: nH
-      hint: 由谐振条件 $L_g + L_s = 1/(\omega_0^2 C_{gs})$ 先算出总电感，再减去 $L_s$ 是多少纳亨？
+      hint: 栅极电感与源极电感串联后要和栅源电容在工作频率谐振，先求所需总电感，再扣掉源极电感即可。
       explain: $L_g + L_s = 1 / [(2\pi\times 2.4\times 10^9)^2 \times 100\times 10^{-15}] \approx 43.98\text{ nH}$，减去 $0.16\text{ nH}$ 得 $L_g \approx 43.8\text{ nH}$（工程上因 44 nH 片上电感难实现，常并联外加电容或改用片外匹配）。
     - id: b-mixer-compare
       type: choice
@@ -2217,7 +2217,7 @@ boss:
       answer: 2.40
       tolerance: 0.03
       unit: GHz
-      hint: 把 $L = 2.0\times 10^{-9}\text{ H}$ 与 $C = 2.2\times 10^{-12}\text{ F}$ 代入 $f = 1/(2\pi\sqrt{LC})$。
+      hint: 用并联谐振频率与电感电容的关系估算，先把纳亨和皮法换成国际单位，看结果落在几吉赫。
       explain: $\sqrt{LC} = \sqrt{4.4\times 10^{-21}} \approx 6.633\times 10^{-11}\text{ s}$，故 $f = 1 / (2\pi \times 6.633\times 10^{-11}) \approx 2.399 \approx 2.40\text{ GHz}$。
     - id: b-leeson-pn
       type: choice
@@ -2253,7 +2253,7 @@ boss:
       answer: 15.1
       tolerance: 0.2
       unit: dBm
-      hint: 先用 $P_{\max} = V_{DD}^2 / (2R_L)$ 算出毫瓦数，再换算成 dBm 是多少？
+      hint: 已知供电电压摆幅与负载电阻，先算出最大输出功率是多少毫瓦，再折算成 dBm。
       explain: $P_{\max} = 1.8^2 / (2 \times 50) = 0.0324\text{ W} = 32.4\text{ mW}$，故 $10\lg(32.4) \approx 15.1\text{ dBm}$。
     - id: b-pa-ropt
       type: number
@@ -2261,7 +2261,7 @@ boss:
       answer: 8.1
       tolerance: 0.3
       unit: Ω
-      hint: 代入 $R_{\text{opt}} = V_{DD}^2 / (2P_{\text{out}})$，注意 $23\text{ dBm} \approx 200\text{ mW} = 0.20\text{ W}$。
+      hint: 先把目标输出功率从 dBm 换算成瓦特，再结合电源电压摆幅反推所需最佳负载电阻。
       explain: $R_{\text{opt}} = 1.8^2 / (2 \times 0.1995) \approx 8.12\ \Omega$（按 $200\text{ mW}$ 估算为 $8.1\ \Omega$，工程约 $8\ \Omega$）。
     - id: b-pa-eff
       type: choice
@@ -2297,7 +2297,7 @@ boss:
       answer: 0
       tolerance: 0.2
       unit: dBm
-      hint: 先求基波与 IM3 输出之差 $\Delta P$，再代入 $\text{IIP3} = P_{\text{in}} + \Delta P/2$（或先求 OIP3 再减增益 $G$）。
+      hint: 先算出输出端基波比三阶交调高出多少分贝，再按三阶与一阶斜率差折算出输入三阶截点。
       explain: 增益 $G = -10 - (-30) = 20\text{ dB}$，$\Delta P = -10 - (-70) = 60\text{ dB}$；$\text{OIP3} = -10 + 60/2 = +20\text{ dBm}$，$\text{IIP3} = 20 - 20 = 0\text{ dBm}$。
     - id: b-p1db-gap
       type: number

@@ -294,7 +294,7 @@ lessons:
           answer: 3.12
           tolerance: 0.03
           hint: 一个光子带多少焦耳的能量？1 mW 是每秒多少焦耳？
-          explain: 一个光子 $1240/620 = 2.00\text{ eV} = 3.20\times10^{-19}$ J。每秒发出的能量是 $10^{-3}$ J，光子数 $10^{-3}/3.20\times10^{-19} \approx 3.12\times10^{15}$。一支普通激光笔每秒就有上千万亿个光子，所以平时看不出光是一份一份的。
+          explain: 一个光子 $1240/620 = 2.00\text{ eV} = 3.20\times10^{-19}$ J。每秒发出的能量是 $10^{-3}$ J，光子数 $10^{-3}/(3.20\times10^{-19}) \approx 3.12\times10^{15}$。一支普通激光笔每秒就有上千万亿个光子，所以平时看不出光是一份一份的。
       - item:
           id: uv-sunburn
           type: choice
@@ -395,7 +395,7 @@ lessons:
           reveal:
             - title: 第 1 步：把两组数据写成两个方程
               body: |
-                $eV_s = hf - W$。两种光的频率 $f = c/\lambda$：$f_1 = 3.00\times10^8/250\times10^{-9} = 1.20\times10^{15}$ Hz，$f_2 = 3.00\times10^8/400\times10^{-9} = 7.50\times10^{14}$ Hz。
+                $eV_s = hf - W$。两种光的频率 $f = c/\lambda$：$f_1 = 3.00\times10^8/(250\times10^{-9}) = 1.20\times10^{15}$ Hz，$f_2 = 3.00\times10^8/(400\times10^{-9}) = 7.50\times10^{14}$ Hz。
             - title: 第 2 步：两式相减，消去 W，求 h
               body: |
                 $e(V_1 - V_2) = h(f_1 - f_2)$，所以
@@ -504,7 +504,7 @@ lessons:
               why: 任何光子都有动量 $h/\lambda$，500 nm 的光子同样有，只是比 X 射线光子小
             - text: 可见光光子能量太小，全被电子吸收了，没有散射光
               why: 可见光照样被散射，天空的蓝色就是散射光；问题在于散射后的波长变化太小
-          explain: $\Delta\lambda$ 和入射波长无关，最多 4.86 pm。对 71 pm 的 X 射线是 7% 的变化，很容易测；对 500 nm 的可见光只有 $4.86\times10^{-12}/500\times10^{-9} \approx 10^{-5}$，淹没在谱线本身的宽度里。
+          explain: $\Delta\lambda$ 和入射波长无关，最多 4.86 pm。对 71 pm 的 X 射线是 7% 的变化，很容易测；对 500 nm 的可见光只有 $4.86\times10^{-12}/(500\times10^{-9}) \approx 10^{-5}$，淹没在谱线本身的宽度里。
       - card:
           title: 光到底是波还是粒子
           body: |
@@ -729,7 +729,7 @@ lessons:
               body: 速度远小于光速，$K = p^2/2m$，所以 $p = \sqrt{2mK} = \sqrt{2\times9.109\times10^{-31}\times8.01\times10^{-18}} = 3.82\times10^{-24}$ kg·m/s。
             - title: 第 3 步：求波长
               body: |
-                $\lambda = h/p = 6.626\times10^{-34}/3.82\times10^{-24} = 1.73\times10^{-10}$ m $= 0.173$ nm。合起来是
+                $\lambda = h/p = 6.626\times10^{-34}/(3.82\times10^{-24}) = 1.73\times10^{-10}$ m $= 0.173$ nm。合起来是
 
                 $$\lambda = \frac{h}{\sqrt{2m_eeU}} \approx \frac{1.226}{\sqrt{U}}\text{ nm}\quad(U\text{ 以伏特计})$$
       - item:
@@ -1085,7 +1085,7 @@ lessons:
           answer: 1.158
           tolerance: 0.005
           hint: 波包按群速度移动，群速度用 $\hbar$、$k$、$m$ 怎样表示？
-          explain: $v = \hbar k/m = 1.055\times10^{-34}\times10^{10}/9.109\times10^{-31} = 1.16\times10^6$ m/s。这时 $\lambda = 2\pi/k = 0.63$ nm，正是几伏特加速的电子。
+          explain: $v = \hbar k/m = 1.055\times10^{-34}\times10^{10}/(9.109\times10^{-31}) = 1.16\times10^6$ m/s。这时 $\lambda = 2\pi/k = 0.63$ nm，正是几伏特加速的电子。
       - card:
           title: 算符
           body: |
@@ -1147,7 +1147,7 @@ lessons:
           answer: 2.73
           tolerance: 0.01
           hint: 频率等于能级差除以哪个常数？
-          explain: $f = \Delta E/h = 1.13\times1.602\times10^{-19}/6.626\times10^{-34} = 2.73\times10^{14}$ Hz，在近红外区。电子在这两个能级间跃迁时发出的光就是这个频率。
+          explain: $f = \Delta E/h = 1.13\times1.602\times10^{-19}/(6.626\times10^{-34}) = 2.73\times10^{14}$ Hz，在近红外区。电子在这两个能级间跃迁时发出的光就是这个频率。
       - item:
           id: linear-superposition
           type: choice
@@ -1214,7 +1214,7 @@ lessons:
             - title: 第 2 步：算出焦耳数
               body: 分子 $4.390\times10^{-67}$，分母 $7.287\times10^{-48}$，$E_1 = 6.025\times10^{-20}$ J。
             - title: 第 3 步：换成电子伏特
-              body: $E_1 = 6.025\times10^{-20}/1.602\times10^{-19} = 0.376$ eV。其他能级是它的 $n^2$ 倍：$E_2 = 1.50$ eV，$E_3 = 3.38$ eV。
+              body: $E_1 = 6.025\times10^{-20}/(1.602\times10^{-19}) = 0.376$ eV。其他能级是它的 $n^2$ 倍：$E_2 = 1.50$ eV，$E_3 = 3.38$ eV。
       - item:
           id: well-transition
           type: number
@@ -1299,7 +1299,7 @@ lessons:
           tolerance: 0.001
           unit: nm
           hint: 墙顶比电子的能量高多少焦耳？这个差越大，$\kappa$ 越大还是越小？
-          explain: $\kappa = \sqrt{2\times9.109\times10^{-31}\times1.602\times10^{-19}}/1.055\times10^{-34} = 5.12\times10^9\ \text{m}^{-1}$，$1/\kappa = 0.195$ nm，约两个原子的大小。能量差越大，渗得越浅。
+          explain: $\kappa = \sqrt{2\times9.109\times10^{-31}\times1.602\times10^{-19}}/(1.055\times10^{-34}) = 5.12\times10^9\ \text{m}^{-1}$，$1/\kappa = 0.195$ nm，约两个原子的大小。能量差越大，渗得越浅。
       - card:
           title: 有限深势阱的能级
           body: |
@@ -1407,7 +1407,7 @@ lessons:
           body: 能量 1 eV 的电子射向高 5 eV、宽 0.5 nm 的方势垒。估算透射概率。$\hbar = 1.055\times10^{-34}$ J·s，$m_e = 9.109\times10^{-31}$ kg，$1\text{ eV} = 1.602\times10^{-19}$ J。
           reveal:
             - title: 第 1 步：算衰减常数 κ
-              body: $V_0 - E = 4$ eV $= 6.41\times10^{-19}$ J，$\kappa = \sqrt{2\times9.109\times10^{-31}\times6.41\times10^{-19}}/1.055\times10^{-34} = 1.025\times10^{10}\ \text{m}^{-1}$，即 10.25 nm⁻¹。
+              body: $V_0 - E = 4$ eV $= 6.41\times10^{-19}$ J，$\kappa = \sqrt{2\times9.109\times10^{-31}\times6.41\times10^{-19}}/(1.055\times10^{-34}) = 1.025\times10^{10}\ \text{m}^{-1}$，即 10.25 nm⁻¹。
             - title: 第 2 步：用指数近似
               body: $2\kappa a = 2\times10.25\times0.5 = 10.25$，$T \approx e^{-10.25} = 3.55\times10^{-5}$。
             - title: 第 3 步：和精确公式比较
@@ -1571,7 +1571,7 @@ lessons:
           tolerance: 0.002
           unit: eV
           hint: 先由 $\omega = \sqrt{k/m}$ 算角频率。
-          explain: $\omega = \sqrt{500/1.6\times10^{-27}} = 5.59\times10^{14}$ rad/s，$\hbar\omega = 1.055\times10^{-34}\times5.59\times10^{14} = 5.90\times10^{-20}$ J $= 0.368$ eV，基态能量是它的一半 0.184 eV。
+          explain: $\omega = \sqrt{500/(1.6\times10^{-27})} = 5.59\times10^{14}$ rad/s，$\hbar\omega = 1.055\times10^{-34}\times5.59\times10^{14} = 5.90\times10^{-20}$ J $= 0.368$ eV，基态能量是它的一半 0.184 eV。
       - item:
           id: pendulum-classical
           type: choice
@@ -2420,7 +2420,7 @@ lessons:
           tolerance: 0.02
           unit: GHz
           hint: 光子能量 $hf$ 要等于哪个能量差？
-          explain: $f = 2\mu_BB/h = 2\times9.274\times10^{-24}\times0.35/6.626\times10^{-34} = 9.80\times10^9$ Hz。常见的电子自旋共振谱仪正是在 0.35 T 左右用约 9.8 GHz 的微波。
+          explain: $f = 2\mu_BB/h = 2\times9.274\times10^{-24}\times0.35/(6.626\times10^{-34}) = 9.80\times10^9$ Hz。常见的电子自旋共振谱仪正是在 0.35 T 左右用约 9.8 GHz 的微波。
       - item:
           id: why-silver
           type: choice
@@ -2961,7 +2961,7 @@ lessons:
           answer: 1.59
           tolerance: 0.01
           hint: 5 mW 是每秒多少焦耳？一个光子多少焦耳？
-          explain: 一个光子 $1.960\times1.602\times10^{-19} = 3.14\times10^{-19}$ J，$5\times10^{-3}/3.14\times10^{-19} = 1.59\times10^{16}$ 个/秒，它们几乎全部处在同一个状态。
+          explain: 一个光子 $1.960\times1.602\times10^{-19} = 3.14\times10^{-19}$ J，$5\times10^{-3}/(3.14\times10^{-19}) = 1.59\times10^{16}$ 个/秒，它们几乎全部处在同一个状态。
       - card:
           title: 半导体激光器
           body: |

@@ -3,7 +3,7 @@ version: 2
 authors: [main-agent]
 brief:
   why: |
-    写出一个能跑的独立 Python 脚本只是开始。一旦系统扩展到几十个协作模块、长期多人维护，就需要把“谁管哪一份内部数据、哪些规则不准被外界改坏、哪些可替换模块怎么协同”用清晰的类型边界固定下来。本包承接 P.1.1 的基础程序思维，以 Java 21 为载体并融通面向对象分析与设计，带你亲手写出经过编译器检查的封装账户、多态图形、组合优先于继承的委托结构、泛型容器、集合哈希契约、受检异常、文件流与并发线程池及 Maven 构建生命周期。
+    写出一个能跑的独立 Python 脚本只是开始。一旦系统扩展到几十个协作模块、长期多人维护，就需要把“谁管哪一份内部数据、哪些规则不准被外界改坏、哪些可替换模块怎么协同”用清晰的类型边界固定下来。本包承接程序设计基础的编程思维，以 Java 21 为载体并融通面向对象分析与设计，带你亲手写出经过编译器检查的封装账户、多态图形、组合优先于继承的委托结构、泛型容器、集合哈希契约、受检异常、文件流与并发线程池及 Maven 构建生命周期。
   outcomes:
     - 使用类、对象、引用语义、构造器与方法重载组织独立对象状态，识别多引用别名引发的意外修改
     - 设计严格守住业务不变量的封装类（如 `BankAccount`）与访问边界，并在设计期同步编写断言测试
@@ -1639,7 +1639,7 @@ lessons:
             对比这两种看似效果一模一样的循环字符串拼接写法（想想 `String` 是不可变的）：
           reveal:
             - title: 第 1 步：循环内直接用 `out += line;` → 每次都重造全长新拷贝
-              body: 前面讲过 Java 的 `String` 是不可变对象。每执行一次 `out += "a"`，系统都必须新建一个容量更长的新字符串，把前面已有的字符全部复制过去再丢弃旧串，累加 `N` 次总拷贝量高达 `O(N^2)`。
+              body: Java 的 `String` 是不可变对象。每执行一次 `out += "a"`，系统都必须新建一个容量更长的新字符串，把前面已有的字符全部复制过去再丢弃旧串，累加 `N` 次总拷贝量高达 `O(N^2)`。
             - title: 第 2 步：改成 `StringBuilder sb = new StringBuilder();` → 可变内部缓冲攒满一次转出
               body: "`StringBuilder` 内部维护着一段可复用动态扩展字符槽，每次 `.append(line)` 只往后尾顺着写入，循环结束再统一调一次 `.toString()` 产出一枚干净的不可变 `String`（均摊 `O(N)` 极快）。"
             - title: 第 3 步：同时记住固定数组传 `.length` 属性、字符串调 `.length()` 方法
@@ -2357,7 +2357,7 @@ lessons:
       - guess:
           id: guess
           type: choice
-          prompt: 某同学想写一个“把一张高清 `.png` 宠物头像从文件夹 A 复制到文件夹 B”的小程序。他顺手拿刚才刚学完的文本读取工具 `BufferedReader.readLine()` + `PrintWriter` 按文本字符一行一行去拷贝图片——结果拷贝出来的新 `.png` 文件大小变了、双击打开直接显示“文件已损坏打不开”。图片文件到底哪里跟纯文字不一样？
+          prompt: 有位同学想把一张 `.png` 图片从文件夹 A 复制到文件夹 B，顺手用了读取文本的 `BufferedReader.readLine()` 和 `PrintWriter` 按行拷贝，结果新图片大小变了且打不开。图片文件到底哪里跟纯文字不一样？
           options:
             - text: 图片、音频和 ZIP 压缩包是由原原本本的原始 8比特原始数据单元 序列构成，绝不是字符文本。拿字符 `Reader` 去按 `UTF-8` 解码和替换换行符会瞬间篡改破坏原本非文本的数据比特。必须使用原汁原味不改值的 `InputStream` / `OutputStream`（`Files.copy` / 缓冲原始流）。
               correct: true
@@ -2748,7 +2748,7 @@ boss:
       type: choice
       prompt: 下面哪一套 `BankAccount` 类实现才真正符合 **封装与不变量守卫** 原则，经得起负额构造、负存、透支、长整型溢出及空调用考验？
       options:
-        - text: "余额字段严格写死 `private long balance`（不留裸 `setBalance`）；构造器拒收负数；`deposit` 与 `withdraw` 先校验金额严格大于 `0`、取款不超余额，并使用 `Math.addExact` 防加法上溢回绕变负；校验全过方才改写余额"
+        - text: "余额用 `private long` 且不留裸 setter，存取前校验正数、防透支并用 `Math.addExact` 防溢位"
           correct: true
         - text: "余额字段写成 `private` 后为了写测试方便，再提供一个无任何判断直接赋值的 `public void setBalance(long v) { balance = v; }`"
           why: 留着直接赋值裸 setter 等同于彻底拆除了封装与不变量保护围栏，任何调用方一调 `setBalance(-999)` 即打破余额非负保证。
@@ -2766,7 +2766,7 @@ boss:
       type: choice
       prompt: 为什么在面向对象设计里常常说“**组合优先于继承**”，且明确指出 **可变 `Square extends Rectangle`** 是糟糕坏设计？
       options:
-        - text: 可变 `Rectangle` 的方法契约承诺 `setWidth` 与 `setHeight` 各自独立改变一边而不动另一边；`Square` 为了守四边相等必须联动改两边，违背了子类型安全替换原则（LSP）；而采用共同只读契约或 组合持有私有字段并委托，既复用逻辑又不泄漏/破坏父类契约。
+        - text: "`Square` 联动改宽高破坏了 `Rectangle` 独立设边的契约（违背 LSP），改用组合委托可保契约"
           correct: true
         - text: 因为只要两个类之间有代码可以复用，无论行为契约是否相容都应该无条件用 `extends` 继承
           why: 仅仅为了偷懒复用几行计算、却**在可变行为契约上互相冲突**的两个类强行塞进父子继承关系，会直接破坏调用方对父类型契约的假设。
@@ -2779,7 +2779,7 @@ boss:
       type: choice
       prompt: 写好了通用泛型类 `Stack<T>` 之后，若声明 `Stack<String> s = new Stack<>();`，又写了一个只负责从任意数字栈读取求和（不往里塞新元素）的统计方法 `sumAll(List<___> nums)`。下面哪组说法全部准确？
       options:
-        - text: 企图执行 `s.push(3)` 会在 `javac` 编译阶段即刻报错拒收（无需等到运行期才强转崩溃）；只从列表往外读数字作 `Number` 求和的参数应写上界通配符 `List<? extends Number>` 以同时接收 `List<Integer>` 与 `List<Double>`
+        - text: "`s.push(3)` 在编译期即报错；只读数字求和参数应写 `List<? extends Number>` 以兼容子类列表"
           correct: true
         - text: 只要不加泛型尖括号用裸 `Stack s = new Stack();`，编译器反而检查得更严格彻底
           why: 去掉泛型用原始类型（Raw Type）会立刻丢失所有编译期元素类型检查，退回到危险的运行期 `ClassCastException`。
@@ -2792,7 +2792,7 @@ boss:
       type: choice
       prompt: 关于对象比较 `==`、`.equals(Object)` 与 `.hashCode()` 契约，以及把对象放进 `HashSet` / `HashMap` 时的行为，哪项判断完全正确？
       options:
-        - text: 引用之间的 `==` 比的是是不是堆里同一只对象，`.equals()` 比的是业务内容等价性；凡重写 `.equals()` 必须用同样不可变字段重写 `.hashCode()` 保证相等对象哈希码必同（但不同对象碰巧同哈希码允许存在），否则放进 `HashSet` 查不到。
+        - text: "`==` 比对象句柄，`.equals` 比内容；重写 `equals` 须同步用不可变字段重写 `hashCode`"
           correct: true
         - text: 如果两个对象 `a.hashCode() == b.hashCode()` 一样，那就不需要调用 `.equals()` 也能断定它们内容一定 100% 相等
           why: 不同内容的对象可能恰好发生哈希碰撞算出同一个桶号（同一哈希码），所以“相等 ⇒ 同哈希码”成立，但反过来“同哈希码”仍须用 `equals()` 逐一核对确认。
@@ -2814,7 +2814,7 @@ boss:
       type: choice
       prompt: 一个后端服务同时开了 `Executors.newFixedThreadPool(4)` 线程池来并发处理互相账户双向转账任务。下列哪一项实践兼顾了 **并发安全性（无竞态、无死锁）** 与 **优雅可控的资源生命周期**？
       options:
-        - text: 对共享账户转账加锁时严格按全局唯一不可变账户编号大小从小到大排序拿锁防交叉死锁；高并发统计改用 `ConcurrentHashMap` / `AtomicInteger`；并用 `try (ExecutorService pool = ...)`（或明确 `shutdown()` + 协作 `interrupt()` 检查）确保线程池任务平稳收尾退出
+        - text: "按账号编号序加锁防死锁，计数用 `ConcurrentHashMap`/`AtomicInteger`，结束时关闭线程池"
           correct: true
         - text: 收到每个请求就新开一条无上限原生线程并直接调用 `worker.run()`，同时抓锁顺序随机全看调用参数前后
           why: 调 `.run()` 根本没开新线程，无上限新建线程会撑爆系统，而按来回参数顺序乱拿双锁随时发生交叉死锁。
@@ -2831,12 +2831,12 @@ boss:
         - 在 `compile` 阶段调用编译插件将 `src/main/java` 业务源码全面类型检查并生成中间运行码
         - 在 `test` 阶段自动运行 `src/test/java` 测试用例（若任何 1 条断言失败即立刻阻断构建）。
         - 仅当测试全数通过后进入 `package` 阶段，打包生成最终干净可靠的成品 `.jar` 制品
-      explain: 恭喜你全面贯通《面向对象程序设计（P.1.2）》30 课知识大厦。带着封装、接口、组合、泛型、集合契约、异常 I/O、并发安全与 Maven 工程化，你已彻底具备进军软件设计与大型架构（P.4.3 → P.4.4）的硬核实力。
+      explain: 恭喜你走完《面向对象程序设计》全部 30 课。带着封装、接口、组合、泛型、集合契约、异常 I/O、并发安全与 Maven 工程化，你已经准备好继续深入软件设计与系统架构。
     - id: boss-collections-hashset-vs-list
       type: choice
       prompt: 从 50 万个已注销黑名单用户编号里每秒核查一万次“当前下单人是否在黑名单中”，同时要把海量日志行里包含关键词的错误行高效统计并按频次累加到映射表。哪一组选择既快又稳？
       options:
-        - text: 存在性查询用 `HashSet<String>`（均摊 O(1) 比 `ArrayList.contains` 快成千上万倍）；分组计次用 `map.merge(key, 1, Integer::sum)`，并用 `Integer.compare` 在排序中防止大整数相减溢位
+        - text: "查重用 `HashSet`，频次累加用 `map.merge`，整数排序比较用 `Integer.compare` 防溢位"
           correct: true
         - text: 全部塞进 `ArrayList` 每次循环扫 50 万次比对，且排序比较器直接手写 `(a, b) -> a.cents() - b.cents()`
           why: 大列表频繁 `.contains()` 耗时 O(N)，而整数比较手写减法遇到大负正值极易溢位回绕算反。
@@ -2858,7 +2858,7 @@ boss:
       type: choice
       prompt: 关于面向大型工程团队的包边界、可见性修饰与可测试类设计，下面哪套组织做法最为专业？
       options:
-        - text: 所有核心字段用 `private` 藏好并由领域方法守住不变量；包内内部协作 helper 类省去 `public` 设为包私有限制外包误调；将业务领域逻辑从 `Scanner`/屏幕交互中彻底剥离，先用纯输入输出断言在设计期测透边界
+        - text: "核心字段 `private`，包内辅助类用包私有，并把领域规则与 `Scanner` 界面输入解耦以便测试"
           correct: true
         - text: 把所有内部辅助类、敏感字段与私有工具方法通通标成 `public`，并把控制台键盘读取直接写死进账户扣款方法里面
           why: 全标 `public` 摧毁模块封装并堵死内部重构，键盘输入写死在规则类内部则会彻底瘫痪自动化单元测试与复用。
@@ -2866,4 +2866,4 @@ boss:
           why: 实例状态绝不能加 `static`，类图中的 `-` 代表私有 `private` 访问修饰（`+` 才代表公开 `public`）。
         - text: 面对异常先用一个空的 `catch (Exception e) {}` 彻底静默掩盖再继续算钱
           why: 静默吞异常毁掉故障现场，极易造成静默算错账却无任何排查日志。
-      explain: 祝贺打通 `P.1.2` 全部 11 道 Boss 关卡。
+      explain: 祝贺打通面向对象程序设计的全部 11 道 Boss 关卡。

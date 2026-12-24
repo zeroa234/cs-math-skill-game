@@ -648,7 +648,7 @@ lessons:
           tolerance: 0.05
           unit: ps
           hint: 电容上的电荷变化是多少？用恒定电流放掉要多久？
-          explain: 电荷变化 $\Delta Q = C\Delta V = 10^{-14}\times1.25 = 1.25\times10^{-14}$ C，$t = \Delta Q/I = 1.25\times10^{-14}/2\times10^{-3} = 6.25$ ps。比电阻充电快十倍，上升和下降很不对称。
+          explain: 电荷变化 $\Delta Q = C\Delta V = 10^{-14}\times1.25 = 1.25\times10^{-14}$ C，$t = \Delta Q/I = 1.25\times10^{-14}/(2\times10^{-3}) = 6.25$ ps。比电阻充电快十倍，上升和下降很不对称。
       - item:
           id: nmos-load
           type: choice
@@ -1675,7 +1675,7 @@ lessons:
             - title: 第 1 步：括号里的倒数和
               body: $10^{-17} + 10^{-15} = 1.01\times10^{-15}\ \text{cm}^3$，几乎全由轻掺杂的一边决定。
             - title: 第 2 步：代入
-              body: $W = \sqrt{2\times1.036\times10^{-12}\times0.716\times1.01\times10^{-15}/1.602\times10^{-19}} = 9.67\times10^{-5}$ cm $= 0.967$ μm。
+              body: $W = \sqrt{2\times1.036\times10^{-12}\times0.716\times1.01\times10^{-15}/(1.602\times10^{-19})} = 9.67\times10^{-5}$ cm $= 0.967$ μm。
             - title: 第 3 步：两侧的分配
               body: $x_n = W\cdot\dfrac{N_a}{N_a + N_d} = 0.957$ μm，$x_p = 0.0096$ μm。
       - item:
@@ -1686,7 +1686,7 @@ lessons:
           tolerance: 0.005
           unit: μm
           hint: 反偏 3 V 时，括号里的 $\phi_B - V_D$ 是多少？
-          explain: $W = \sqrt{2\times1.036\times10^{-12}\times3.716\times1.01\times10^{-15}/1.602\times10^{-19}} = 2.20\times10^{-4}$ cm $= 2.20$ μm，是零偏时的 $\sqrt{3.716/0.716} = 2.28$ 倍。
+          explain: $W = \sqrt{2\times1.036\times10^{-12}\times3.716\times1.01\times10^{-15}/(1.602\times10^{-19})} = 2.20\times10^{-4}$ cm $= 2.20$ μm，是零偏时的 $\sqrt{3.716/0.716} = 2.28$ 倍。
       - item:
           id: forward-narrow
           type: choice
@@ -1843,7 +1843,7 @@ lessons:
             - title: 第 1 步：最大耗尽电荷
               body: $Q_{d,max} = \sqrt{2\times1.036\times10^{-12}\times1.602\times10^{-19}\times10^{17}\times0.84} = 1.67\times10^{-7}\ \text{C/cm}^2$。
             - title: 第 2 步：它在氧化层上需要的电压
-              body: $Q_{d,max}/C_{ox} = 1.67\times10^{-7}/3.45\times10^{-7} = 0.484$ V。
+              body: $Q_{d,max}/C_{ox} = 1.67\times10^{-7}/(3.45\times10^{-7}) = 0.484$ V。
             - title: 第 3 步：三项相加
               body: $V_{th} = -0.97 + 0.84 + 0.484 = 0.354$ V。
       - item:
@@ -1878,7 +1878,7 @@ lessons:
               why: 积累时电容只和氧化层有关；掺杂要从耗尽段的电容或阈值来推
             - text: 阈值电压多大
               why: 阈值电压要看电容从下降转为回升的位置，积累段的数值只给出氧化层电容
-          explain: 积累时 $C = C_{ox} = \varepsilon_{ox}/t_{ox}$，$t_{ox} = 3.45\times10^{-13}/3.45\times10^{-7} = 10^{-6}$ cm $= 10$ nm。
+          explain: 积累时 $C = C_{ox} = \varepsilon_{ox}/t_{ox}$，$t_{ox} = 3.45\times10^{-13}/(3.45\times10^{-7}) = 10^{-6}$ cm $= 10$ nm。
   - id: mosfet-from-charge
     chapter: 器件物理
     title: 从反型层电荷到 MOSFET 的电流
@@ -2264,7 +2264,7 @@ boss:
       tolerance: 0.01
       unit: μm
       hint: 反偏时括号里的电压是多少？两个掺杂里哪个决定宽度？
-      explain: $\phi_B - V_D = 5.775$ V，$1/N_a + 1/N_d = 1.001\times10^{-15}\ \text{cm}^3$，$W = \sqrt{2\times1.036\times10^{-12}\times5.775\times1.001\times10^{-15}/1.602\times10^{-19}} = 2.73\times10^{-4}$ cm $= 2.73$ μm，几乎全在轻掺杂的 n 侧。
+      explain: $\phi_B - V_D = 5.775$ V，$1/N_a + 1/N_d = 1.001\times10^{-15}\ \text{cm}^3$，$W = \sqrt{2\times1.036\times10^{-12}\times5.775\times1.001\times10^{-15}/(1.602\times10^{-19})} = 2.73\times10^{-4}$ cm $= 2.73$ μm，几乎全在轻掺杂的 n 侧。
     - id: b-built-in
       type: number
       prompt: PN 结 $N_a = 10^{18}$、$N_d = 10^{16}\ \text{cm}^{-3}$，$n_i = 10^{10}$，300 K（$V_T = 25.9$ mV）。内建电势是多少伏？
@@ -2280,7 +2280,7 @@ boss:
       tolerance: 0.002
       unit: V
       hint: 先算 $C_{ox}$，再算 $Q_{d,max}/C_{ox}$。
-      explain: $C_{ox} = 3.45\times10^{-13}/5\times10^{-7} = 6.9\times10^{-7}\ \text{F/cm}^2$，$Q_{d,max}/C_{ox} = 0.242$ V，$V_{th} = -0.97 + 0.84 + 0.242 = 0.112$ V。氧化层减薄一半，耗尽电荷那一项减半，阈值电压从 0.354 V 降到 0.112 V。
+      explain: $C_{ox} = 3.45\times10^{-13}/(5\times10^{-7}) = 6.9\times10^{-7}\ \text{F/cm}^2$，$Q_{d,max}/C_{ox} = 0.242$ V，$V_{th} = -0.97 + 0.84 + 0.242 = 0.112$ V。氧化层减薄一半，耗尽电荷那一项减半，阈值电压从 0.354 V 降到 0.112 V。
     - id: b-scaling
       type: number
       prompt: 按 Dennard 缩放，尺寸和电压都除以 $\kappa = 1.4$。每个晶体管的功耗变成原来的几倍？（保留两位小数）

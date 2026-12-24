@@ -726,7 +726,7 @@ lessons:
             - title: 第 2 步：求费米能
               body: $E_F = \dfrac{(\hbar k_F)^2}{2m} = \dfrac{(1.433\times10^{-24})^2}{2\times9.109\times10^{-31}} = 1.13\times10^{-18}$ J $= 7.03$ eV。
             - title: 第 3 步：求费米速度
-              body: $v_F = \hbar k_F/m = 1.433\times10^{-24}/9.109\times10^{-31} = 1.57\times10^6$ m/s，约光速的 0.5%。电子跑得这么快，却不是热运动造成的。
+              body: $v_F = \hbar k_F/m = 1.433\times10^{-24}/(9.109\times10^{-31}) = 1.57\times10^6$ m/s，约光速的 0.5%。电子跑得这么快，却不是热运动造成的。
       - item:
           id: sodium-ef
           type: number
@@ -1831,7 +1831,7 @@ lessons:
           tolerance: 0.002
           unit: ps
           hint: $\tau = \mu m^*/q$，迁移率先换成 $\text{m}^2/(\text{V·s})$。
-          explain: $\mu = 0.135\ \text{m}^2/(\text{V·s})$，$\tau = 0.135\times0.26\times9.109\times10^{-31}/1.602\times10^{-19} = 2.0\times10^{-13}$ s $= 0.2$ ps。每秒被散射约五万亿次。
+          explain: $\mu = 0.135\ \text{m}^2/(\text{V·s})$，$\tau = 0.135\times0.26\times9.109\times10^{-31}/(1.602\times10^{-19}) = 2.0\times10^{-13}$ s $= 0.2$ ps。每秒被散射约五万亿次。
       - item:
           id: hole-drift-v
           type: number
@@ -1953,7 +1953,7 @@ lessons:
           tolerance: 0.01
           unit: ps
           hint: 速度算出来以后，时间是长度除以速度；0.1 μm $= 10^{-5}$ cm。
-          explain: $\mu E = 1.35\times10^8$，$v = 1.35\times10^8/14.5 = 9.31\times10^6$ cm/s，时间 $10^{-5}/9.31\times10^6 = 1.07\times10^{-12}$ s。这段走完沟道的时间叫渡越时间，它对应的工作频率上限约 $1/(2\pi\tau) \approx 150$ 吉赫兹（GHz），晶体管能工作到上百吉赫兹，靠的就是它这么短。
+          explain: $\mu E = 1.35\times10^8$，$v = 1.35\times10^8/14.5 = 9.31\times10^6$ cm/s，时间 $10^{-5}/(9.31\times10^6) = 1.07\times10^{-12}$ s。这段走完沟道的时间叫渡越时间，它对应的工作频率上限约 $1/(2\pi\tau) \approx 150$ 吉赫兹（GHz），晶体管能工作到上百吉赫兹，靠的就是它这么短。
       - card:
           title: 霍尔效应测载流子
           body: |
@@ -2469,7 +2469,7 @@ lessons:
           tolerance: 0.001
           unit: V
           hint: $n_i^2 = 4\times10^{26}$。
-          explain: $V_{bi} = 0.02585\times\ln(10^{32}/4\times10^{26}) = 0.02585\times12.43 = 0.321$ V。同样的掺杂，锗的带隙小、$n_i$ 大，内建电势比硅（0.714 V）小得多，这也是锗二极管导通电压低的原因。
+          explain: $V_{bi} = 0.02585\times\ln(10^{32}/(4\times10^{26})) = 0.02585\times12.43 = 0.321$ V。同样的掺杂，锗的带隙小、$n_i$ 大，内建电势比硅（0.714 V）小得多，这也是锗二极管导通电压低的原因。
       - item:
           id: voltmeter-vbi
           type: choice
@@ -2535,7 +2535,7 @@ lessons:
             - title: 第 2 步：代入求 W
               body: $W = \sqrt{\dfrac{2\times1.036\times10^{-12}\times0.714}{1.602\times10^{-19}}\times1.01\times10^{-15}} = 9.66\times10^{-5}$ cm $= 0.966$ μm。
             - title: 第 3 步：分配和最大电场
-              body: $x_n = W\dfrac{N_a}{N_a + N_d} = 0.956$ μm。$E_{max} = 2V_{bi}/W = 2\times0.714/9.66\times10^{-5} = 1.48\times10^4$ V/cm。
+              body: $x_n = W\dfrac{N_a}{N_a + N_d} = 0.956$ μm。$E_{max} = 2V_{bi}/W = 2\times0.714/(9.66\times10^{-5}) = 1.48\times10^4$ V/cm。
       - item:
           id: width-reverse
           type: number
@@ -2544,7 +2544,7 @@ lessons:
           tolerance: 0.003
           unit: μm
           hint: $V_{bi} - V = 0.774 + 5$；$1/N_a + 1/N_d = 1.1\times10^{-16}$。
-          explain: $W = \sqrt{2\times1.036\times10^{-12}\times5.774\times1.1\times10^{-16}/1.602\times10^{-19}} = 9.06\times10^{-5}$ cm $= 0.906$ μm。零偏时是 0.332 μm，加反偏后变成约 2.7 倍。
+          explain: $W = \sqrt{2\times1.036\times10^{-12}\times5.774\times1.1\times10^{-16}/(1.602\times10^{-19})} = 9.06\times10^{-5}$ cm $= 0.906$ μm。零偏时是 0.332 μm，加反偏后变成约 2.7 倍。
       - card:
           title: 结电容
           body: |
@@ -2561,7 +2561,7 @@ lessons:
           tolerance: 0.05
           unit: nF/cm²
           hint: $C_j = \varepsilon/W$，W 换成厘米。
-          explain: $C_j = 1.036\times10^{-12}/9.66\times10^{-5} = 1.07\times10^{-8}\ \text{F/cm}^2 = 10.7\ \text{nF/cm}^2$。一个 $100\times100$ μm² 的结约 1 pF。
+          explain: $C_j = 1.036\times10^{-12}/(9.66\times10^{-5}) = 1.07\times10^{-8}\ \text{F/cm}^2 = 10.7\ \text{nF/cm}^2$。一个 $100\times100$ μm² 的结约 1 pF。
       - item:
           id: cj-ratio
           type: number
@@ -2735,7 +2735,7 @@ lessons:
           tolerance: 0.2
           unit: nm
           hint: $V_{bi} - V = 3.07$ V，$1/N_a + 1/N_d = 2\times10^{-19}$。
-          explain: $W = \sqrt{2\times1.036\times10^{-12}\times3.07\times2\times10^{-19}/1.602\times10^{-19}} = 2.82\times10^{-6}$ cm $= 28.2$ nm，平均电场 $3.07/2.82\times10^{-6} \approx 1.1\times10^6$ V/cm。这么薄、这么强，电子能隧穿过去。
+          explain: $W = \sqrt{2\times1.036\times10^{-12}\times3.07\times2\times10^{-19}/(1.602\times10^{-19})} = 2.82\times10^{-6}$ cm $= 28.2$ nm，平均电场 $3.07/(2.82\times10^{-6}) \approx 1.1\times10^6$ V/cm。这么薄、这么强，电子能隧穿过去。
       - card:
           title: 稳压二极管
           body: |
@@ -2867,7 +2867,7 @@ boss:
       tolerance: 0.002
       unit: μm
       hint: 先求内建电势，再代入耗尽区宽度公式。
-      explain: $V_{bi} = 0.02585\times\ln(10^{34}/10^{20}) = 0.833$ V；$1/N_a + 1/N_d = 1.01\times10^{-16}$；$W = \sqrt{2\times1.036\times10^{-12}\times0.833\times1.01\times10^{-16}/1.602\times10^{-19}} = 3.30\times10^{-5}$ cm $= 0.33$ μm，几乎全在 n 侧。
+      explain: $V_{bi} = 0.02585\times\ln(10^{34}/10^{20}) = 0.833$ V；$1/N_a + 1/N_d = 1.01\times10^{-16}$；$W = \sqrt{2\times1.036\times10^{-12}\times0.833\times1.01\times10^{-16}/(1.602\times10^{-19})} = 3.30\times10^{-5}$ cm $= 0.33$ μm，几乎全在 n 侧。
     - id: b-diode-voltage
       type: number
       prompt: 一个二极管 $I_s = 2\times10^{-15}$ A，300 K（$V_T = 0.02585$ V）。正向电流 2 mA 时两端电压是多少伏特？

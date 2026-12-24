@@ -599,7 +599,7 @@ lessons:
           tolerance: 0.005
           unit: ×10⁷ m/s
           hint: 电场力做的功全部变成了什么？
-          explain: $\tfrac12 mv^2 = eV$，$v = \sqrt{2 \times 1.602 \times 10^{-19} \times 400 / 9.11 \times 10^{-31}} \approx 1.19 \times 10^7\text{ m/s}$，是 100 V 时的 2 倍（电压 4 倍，速度 $\sqrt 4$ 倍）。
+          explain: $\tfrac12 mv^2 = eV$，$v = \sqrt{2 \times 1.602 \times 10^{-19} \times 400 / (9.11 \times 10^{-31})} \approx 1.19 \times 10^7\text{ m/s}$，是 100 V 时的 2 倍（电压 4 倍，速度 $\sqrt 4$ 倍）。
       - item:
           id: uniform-v
           type: number
@@ -889,7 +889,7 @@ lessons:
 
             单位安培（A），$1\text{ A} = 1\text{ C/s}$。习惯上规定正电荷移动的方向为电流方向；金属里实际移动的是电子，方向和电流相反。
 
-            例：2 A 的电流流过 10 秒，通过截面的电荷是 20 C，相当于 $20/1.602 \times 10^{-19} \approx 1.25 \times 10^{20}$ 个电子。
+            例：2 A 的电流流过 10 秒，通过截面的电荷是 20 C，相当于 $20/(1.602 \times 10^{-19}) \approx 1.25 \times 10^{20}$ 个电子。
       - item:
           id: charge-through
           type: number

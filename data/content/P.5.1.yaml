@@ -3,7 +3,7 @@ version: 2
 authors: [main-agent]
 brief:
   why: |
-    在浏览器里敲下一个网址并按下回车，短短不到一秒之间，域名变成网络位置、加密通道建起、服务端 Python/JS 代码查出数据、浏览器把 HTML 骨架、CSS 样式和 JavaScript 互动程序组装成屏幕上可点可看的界面，同时还得把不同网站隔离开防坏人偷走登录凭证。本包只假设你学过 Python 基础（P.1.1），带你从第一条 HTTP 请求一路走到前后端联动、React 组件、同源与 CORS、Cookie 与 JWT/PKCE 以及无障碍设计，搭出完整现代 Web 开发能力。
+    在浏览器里敲下一个网址并按下回车，短短不到一秒之间，域名变成网络位置、加密通道建起、服务端 Python/JS 代码查出数据、浏览器把 HTML 骨架、CSS 样式和 JavaScript 互动程序组装成屏幕上可点可看的界面，同时还得把不同网站隔离开防坏人偷走登录凭证。本包只假设你学过 Python 基础，带你从第一条 HTTP 请求一路走到前后端联动、React 组件、同源与 CORS、Cookie 与 JWT/PKCE 以及无障碍设计，搭出完整现代 Web 开发能力。
   outcomes:
     - 说清从输入 URL 到页面显示的完整流程、HTTP 方法（GET/POST/DELETE）、常用状态码与 REST 接口设计
     - 编写语义化 HTML 骨架与表单，手算 CSS 盒模型宽高并用 Flexbox、Grid 与媒体查询完成响应式排版
@@ -1554,7 +1554,7 @@ lessons:
           body: |
             打开 360px 窄屏手机时，可访问性还要额外守住三条移动端底线：
             1. **足够大的触控热区**：手机靠手指点击不是精确定位鼠标光标，主要按钮和链接触控区域尽量保证至少 `44×44 px` 附近且按钮之间留足间距防误触；
-            2. **绝不禁止双指缩放**：千万别在 `<meta name="viewport">` 里写 `user-scalable=no` 锁死缩放——低视力用户全靠双指放大文字看页面；
+            2. **允许双指自由缩放**：不要在 `<meta name="viewport">` 中写 `user-scalable=no` 或 `maximum-scale=1`，让低视力用户能够自由放大页面阅读；
             3. **不水平撑破屏幕**：保证 360px 宽手机下自适应单栏流式布局，文字与容器自动换行缩放，不出现左右水平拖动滚动条。
       - item:
           id: q-alt-text
@@ -1647,20 +1647,20 @@ boss:
       type: choice
       prompt: 你审查一段全栈代码，发现三处写法：① 前端用 `el.innerHTML = name` 展示用户输入；② 后端用 `f"SELECT * FROM orders WHERE id={oid}"` 拼 SQL；③ `GET /api/orders/5` 只查了“用户是否已登录”而不查订单归属人。它们分别对应哪三大高危漏洞？
       options:
-        - text: ① 跨站脚本攻击（XSS，应改用 `textContent`）；② SQL 注入（应改用参数化查询）；③ 对象级越权访问 IDOR（应校验 `AND user_id = current_user`）
+        - text: ① XSS（改用 `textContent`）；② SQL 注入（改用参数化查询）；③ IDOR 越权（加 `user_id` 校验）
           correct: true
         - text: ① 盒模型溢出；② 颜色对比度不够；③ 同源策略端口错配
           why: 这三处全是会直接导致窃取会话、拖库和全站越权偷数据的严重 Web 安全漏洞，与排版颜色无关
-        - text: 只要在 HTML `<head>` 里加一句 `defer` 就能同时修好这三处漏洞
+        - text: 只要给全站启用 HTTPS 加密传输并设置 `HttpOnly` Cookie，就能同时拦住这三类服务端与前端漏洞
           why: "`defer` 只是避免外链脚本阻塞 HTML 解析，解决不了 XSS、SQL 注入和服务端权限漏洞"
-        - text: 只有把前端表单 `<input>` 加上 `maxlength=40` 就能一劳永逸修好全部后端问题
+        - text: 只要在前端表单里加长度限制和正则校验并隐藏 URL 里的订单号，后端就无需再做额外防护
           why: 攻击者可直接发 HTTP 请求绕开浏览器前端限制，必须靠后端参数化与权限校验守门
       explain: 记住前后端安全核心三件套：输出写纯文本（`textContent`/自动转义）、查库参数化、对象操作验证归属权。
     - id: boss-same-origin
       type: choice
       prompt: 当前浏览器页面网址是 `https://site.example/app`。下面哪一个目标网址与当前页面属于严格**同源（Same-Origin）**？
       options:
-        - text: "`https://site.example:443/api/greet`（协议、主机域名和默认端口号三元组完全一致）"
+        - text: "`https://site.example:443/api/greet`"
           correct: true
         - text: "`http://site.example/api/greet`（协议变成了 http）"
           why: 协议从 https 变成 http（端口也从 443 变成 80），不属于同源
@@ -1673,27 +1673,27 @@ boss:
       type: choice
       prompt: '前端页面 `https://app.example` 需要用 `fetch("https://api.example/me", { credentials: "include" })` 跨源读取当前已登录用户信息（附带身份 Cookie）。服务端怎样配置 **CORS** 响应头才既能通过浏览器检验又安全？'
       options:
-        - text: '后端校验请求头 `Origin` 在受信任白名单内后，精确返回 `Access-Control-Allow-Origin: https://app.example` 与 `Access-Control-Allow-Credentials: true`'
+        - text: '核对 `Origin` 在白名单内，精确回写该允许源并带 `Access-Control-Allow-Credentials: true`'
           correct: true
         - text: '后端偷懒返回 `Access-Control-Allow-Origin: *` 和 `Access-Control-Allow-Credentials: true`'
           why: CORS 标准明文禁止在携带身份凭证时把允许源写成通配符 `*`，浏览器会直接拦截报错
         - text: 后端不检验白名单，把任何发来的 `Origin` 请求头原封不动照抄反弹给 `Access-Control-Allow-Origin`
           why: 无条件反弹任意来源等于向全网所有钓鱼和恶意网站敞开带着用户 Cookie 偷数据的权限，极其危险
-        - text: 只要前端把 `credentials` 拼进 URL 查询参数里就不需要任何 CORS 配置
-          why: 跨源读响应内容必须经过浏览器同源与 CORS 检查，无法靠写进 URL 绕过
+        - text: 前端把 `fetch` 的 `mode` 设为 `no-cors` 后即可绕过同源限制直接读取带凭据的 JSON 响应
+          why: '`no-cors` 只会返回不透明响应（opaque response），脚本无法读取响应体内容，更无法绕过同源与 CORS 检查'
       explain: 跨源带凭证的黄金规则：**白名单精准校验 + 精确回显单个允许源 + 不盲目反弹也不写 `*`**。
     - id: boss-fetch-urlsearchparams
       type: choice
       prompt: 前端要把用户搜索词 `"Mei & Lin"` 传给后端 `GET /api/greet`，同时在遇到后端返回 `400` 错误时正确提示“名字不合法”。下面哪段写法最健壮？
       options:
-        - text: 用 `new URLSearchParams({ name })` 生成 `name=Mei+%26+Lin` 拼在 `?` 后，调用 `await fetch(...)` 后先判断 `if (!res.ok)` 再处理报错或解析 `await res.json()`
+        - text: 用 `URLSearchParams` 编码参数，收到响应后先检查 `res.ok` 再解析 JSON
           correct: true
         - text: 直接拼接 `fetch("/api/greet?name=" + name)`，并指望 400 错误时 `fetch` 自动跳进 `catch` 块里
           why: 不编码会让 `&` 截断参数；且收到 HTTP 400 响应时 `fetch` 不会自动抛异常进 `catch`，必须手工查 `res.ok`
         - text: 把用户输入的名称直接丢给 `el.innerHTML` 显示报错原因，不做任何检查
           why: 未转义的输入直接放进 `innerHTML` 会埋下 XSS 跨站脚本攻击隐患
-        - text: 在点击按钮时用死循环 `while` 阻塞等待 3 秒钟代替 `Promise`
-          why: 同步死等会让整个浏览器标签页界面卡死无法响应点击与滚动
+        - text: 使用 `await fetch(...)` 并在外层包 `try/catch` 即可自动捕获 400 和 500 状态码，无需检查 `res.ok`
+          why: '`fetch` 只在网络断连等传输层故障时拒绝 Promise，HTTP 400/500 仍会正常返回响应对象，必须显式检查 `res.ok`'
       explain: "`URLSearchParams` 保编码、`!res.ok` 接报错、`textContent` 防 XSS、`async/await` 保界面流畅。"
     - id: boss-cookie-jwt-pkce
       type: match
@@ -1708,25 +1708,25 @@ boss:
       type: choice
       prompt: 下面哪种做法能真正同时改善网页的**首屏加载速度**与**交互流畅度**？
       options:
-        - text: 非首屏核心脚本加 `defer` 不阻塞 HTML 解析、静态资源配哈希指纹强缓存或 `304` 协商缓存、图片压缩并懒加载，且把耗时数秒的数据运算放进 Web Worker
+        - text: 非首屏脚本加 `defer`、静态资源配指纹强缓存、图片压缩懒加载、重计算移入 Web Worker
           correct: true
-        - text: 把 15 MB 未压缩大图和 3 个超大同步无 `defer` 的 JS 全塞进 `<head>` 顶部最前面
+        - text: 把全部业务脚本同步放在 `<head>` 顶部优先下载执行，并关闭静态资源缓存确保每次拿到最新代码
           why: 这会彻底堵死关键渲染路径，用户面对好几秒白屏干等脚本与大图
         - text: '关掉浏览器所有缓存，每次刷新强迫重下整套前端库并加 `Cache-Control: no-store`'
           why: 对不变静态资源完全禁用缓存会极大浪费带宽和拖慢回访体验
-        - text: 让页面主执行环境跑 5 秒钟同步大循环算出结果再刷新 UI
-          why: 主通道同步跑 5 秒大循环会冻结滚动条与一切按钮点击响应，应当移入后台 Web Worker
+        - text: 把所有耗时统计计算放到 `DOMContentLoaded` 回调里在主通道一次性算完，避免额外后台通信开销
+          why: 把重计算直接放在主通道会阻塞渲染、滚动与按钮点击响应，应当移入后台 Web Worker
       explain: “关键路径不阻塞 + 资源压缩缓存 + 重计算移后台 Worker”，就是前端高性能实战的三条核心准则。
     - id: boss-a11y-all
       type: choice
       prompt: 某网站正在做无障碍（Accessibility）上线验收，以下四组开发实践哪一组完全合规？
       options:
-        - text: 动作使用原生 `<button>` 绑定 `<label for>` 表单、用 `:focus-visible` 留出高对比键盘焦点框、装饰图用 `alt=""` 且信息图写清含义、文字对比度 >= 4.5:1 且允许手机双指缩放
+        - text: '用原生 `<button>` 与 `<label for>`、保留 `:focus-visible` 焦点框、规范 `alt` 与 4.5:1 对比度并允许缩放'
           correct: true
         - text: '全站按钮用 `<div onclick>` 堆出来，再写 `* { outline: none; }` 去掉难看的键盘虚线框'
           why: "`div` 默认无键盘焦距激活语义，且抹掉焦点框会让键盘用户完全迷失位置"
         - text: 在 `<meta name="viewport">` 里强行加上 `user-scalable=no` 锁死手机屏幕，把按钮做成 10×10 像素省地方
           why: 禁止缩放直接剥夺低视力用户看清文字的途径，极小按钮也会导致触控误操作
-        - text: 报错时只把输入框背景变淡红色而不显示任何提示文字或图标，所有图片全把 `alt` 删光
+        - text: 表单报错时只改变输入框边框颜色提示即可，装饰图与信息图都统一省略 `alt` 属性减少冗余
           why: 不能单靠颜色传递错误信号，且删掉 `alt` 会迫使读屏器念出难懂的图片文件 URL
       explain: 原生语义、键盘焦点可见、文字和颜色不单一表达、图片 `alt` 得当、移动端可缩放且热区够大——做到了这些，网页才算对所有人真正友好。

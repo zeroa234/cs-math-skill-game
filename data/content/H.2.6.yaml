@@ -174,7 +174,7 @@ lessons:
       - card:
           title: 从平方律接着讲
           body: |
-            这一站的器件模型从平方律出发：饱和区的 NMOS 有 $I_D = \tfrac12 k_n'\frac WL V_{ov}^2$，其中 $k_n' = \mu_n C_{ox}$ 是电子迁移率乘单位面积栅氧电容，$V_{ov} = V_{GS} - V_t$ 是过驱动电压。跨导 $g_m = 2I_D/V_{ov}$，输出电阻 $r_o = 1/(\lambda I_D)$，$\lambda$ 是描述沟道长度调制的系数（单位 V⁻¹）。
+            模拟集成电路的器件模型从平方律出发：饱和区的 NMOS 有 $I_D = \tfrac12 k_n'\frac WL V_{ov}^2$，其中 $k_n' = \mu_n C_{ox}$ 是电子迁移率乘单位面积栅氧电容，$V_{ov} = V_{GS} - V_t$ 是过驱动电压。跨导 $g_m = 2I_D/V_{ov}$，输出电阻 $r_o = 1/(\lambda I_D)$，$\lambda$ 是描述沟道长度调制的系数（单位 V⁻¹）。
 
             $g_m/I_D = 2/V_{ov}$ 叫**跨导效率（transconductance efficiency）**：同样的电流，$V_{ov}$ 越小，换来的跨导越多。
       - item:

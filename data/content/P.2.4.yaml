@@ -302,7 +302,7 @@ lessons:
       - guess:
           id: guess
           type: choice
-          prompt: 刚才 `main` 和 `feature` 分叉后，小王在 `main` 上把 `config.py` 第 5 行的超时改成了 `timeout = 30`，你同时在 `feature` 上把同一文件同一行改成了 `timeout = 60`。执行 `git merge feature` 时 Git 会怎样？
+          prompt: 当 `main` 和 `feature` 分叉后，同事在 `main` 上把 `config.py` 第 5 行的超时改成了 `timeout = 30`，你同时在 `feature` 上把同一行改成了 `timeout = 60`。执行 `git merge feature` 时 Git 会怎样？
           options:
             - text: 停下来报告合并冲突，在文件里用 `<<<<<<<`、`=======`、`>>>>>>>` 标出两边版本，等你手工编辑决定后再 `git add` 和 `git commit` 完成合并
               correct: true
